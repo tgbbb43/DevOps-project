@@ -94,3 +94,4 @@ curl -X POST http://localhost:8001/users -H "Content-Type: application/json" -d 
 curl -X POST http://localhost:8002/products -H "Content-Type: application/json" -d "{\"name\":\"Keyboard\",\"price\":99.9,\"stock\":10}"
 curl -X POST http://localhost:8003/orders -H "Content-Type: application/json" -d "{\"user_id\":\"<id from users response>\",\"product_id\":\"<id from products response>\",\"quantity\":2}"
 ```
+# DevOps-project
