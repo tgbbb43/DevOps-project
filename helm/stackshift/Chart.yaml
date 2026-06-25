@@ -1,0 +1,6 @@
+apiVersion: v2
+name: stackshift
+description: Minimal online-store microservices app (users/products/orders + gateway) on Kubernetes
+type: application
+version: 0.1.0
+appVersion: "v1"

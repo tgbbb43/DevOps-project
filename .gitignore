@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+build/
+dist/
+
+# Secrets / env / credentials
+.env
+.env.*
+*.env
+*secret*.yaml
+*-secret.yml
+values.override.yaml
+values-secret*.yaml
+kubeconfig
+*.kubeconfig
+*.pem
+*.key
+
+# Local data / logs
+*.db
+*.sqlite3
+*.log
+
+# Helm
+charts/*.tgz
+*.tgz
+
+# Claude Code local settings (machine-specific permissions, not shared)
+.claude/settings.local.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

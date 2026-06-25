@@ -1,0 +1,46 @@
+{{- range $key, $svc := .Values.services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $key }}
+  namespace: {{ $.Values.namespace }}
+  labels:
+    app.kubernetes.io/name: {{ $key }}
+    app.kubernetes.io/part-of: stackshift
+spec:
+  replicas: {{ $svc.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $key }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ $key }}
+    spec:
+      containers:
+        - name: {{ $key }}
+          image: "{{ $.Values.image.registry }}/{{ $.Values.image.repository }}/stackshift-{{ $key }}:{{ $svc.tag }}"
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ $svc.targetPort }}
+          envFrom:
+            - configMapRef:
+                name: stackshift-config
+          {{- if $svc.healthPath }}
+          readinessProbe:
+            httpGet:
+              path: {{ $svc.healthPath }}
+              port: {{ $svc.targetPort }}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: {{ $svc.healthPath }}
+              port: {{ $svc.targetPort }}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          {{- end }}
+          resources:
+            {{- toYaml $svc.resources | nindent 12 }}
+{{- end }}

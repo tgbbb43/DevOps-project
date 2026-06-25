@@ -1,0 +1,19 @@
+StackShift has been deployed to namespace "{{ .Values.namespace }}".
+
+1. Keep this running in its own terminal (minikube's LoadBalancer/Ingress emulation):
+
+     minikube tunnel
+
+2. Map the ingress host to localhost (one-time, requires admin):
+
+     127.0.0.1  {{ .Values.ingress.host }}
+
+   On Windows, add that line to: C:\Windows\System32\drivers\etc\hosts
+
+3. Open:
+
+     http://{{ .Values.ingress.host }}
+
+Check status any time with:
+
+  kubectl get pods,svc,ingress -n {{ .Values.namespace }}

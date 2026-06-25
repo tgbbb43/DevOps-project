@@ -1,0 +1,79 @@
+namespace: stackshift
+
+image:
+  registry: docker.io
+  repository: eli9476
+  pullPolicy: IfNotPresent
+
+mongo:
+  image: mongo:7
+  port: 27017
+  storage: 1Gi
+  storageClassName: standard
+
+ingress:
+  className: nginx
+  host: stackshift.local
+
+config:
+  mongoUrl: mongodb://mongo:27017
+  usersServiceUrl: http://users-service:8001
+  productsServiceUrl: http://products-service:8002
+
+# Map keys double as: Deployment/Service name, and the "stackshift-<key>" image suffix.
+services:
+  gateway:
+    tag: v2
+    port: 80
+    targetPort: 80
+    replicas: 1
+    healthPath: /
+    resources:
+      requests:
+        cpu: 50m
+        memory: 32Mi
+      limits:
+        cpu: 200m
+        memory: 64Mi
+
+  users-service:
+    tag: v1
+    port: 8001
+    targetPort: 8001
+    replicas: 1
+    healthPath: /health
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+
+  products-service:
+    tag: v1
+    port: 8002
+    targetPort: 8002
+    replicas: 1
+    healthPath: /health
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+
+  orders-service:
+    tag: v1
+    port: 8003
+    targetPort: 8003
+    replicas: 1
+    healthPath: /health
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi

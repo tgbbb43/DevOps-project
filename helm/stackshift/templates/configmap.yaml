@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stackshift-config
+  namespace: {{ .Values.namespace }}
+data:
+  MONGO_URL: {{ .Values.config.mongoUrl | quote }}
+  USERS_SERVICE_URL: {{ .Values.config.usersServiceUrl | quote }}
+  PRODUCTS_SERVICE_URL: {{ .Values.config.productsServiceUrl | quote }}
